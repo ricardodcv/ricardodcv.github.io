@@ -366,7 +366,7 @@ a:hover {
 
 .card--compact h3 {
     font-size: 1.2rem;
-    margin-bottom: 0;
+    margin-bottom: 0.25rem;
 }
 
 /* Tarjeta vacía para secciones sin contenido todavía */
