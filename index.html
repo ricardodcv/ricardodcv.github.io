@@ -17,9 +17,10 @@
 </head>
 <body>
     <header class="site-header">
-        <nav class="nav container">
+        <nav class="nav container" id="nav">
             <a class="nav__brand" href="#top">Ricardo Cárdenas</a>
-            <ul class="nav__links">
+
+            <ul class="nav__links" id="nav-links">
                 <li><a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a></li>
                 <li><a href="#interests"><span lang="es">Intereses</span><span lang="en">Interests</span></a></li>
                 <li><a href="#research"><span lang="es">Investigación</span><span lang="en">Research</span></a></li>
@@ -27,21 +28,52 @@
                 <li><a href="#projects"><span lang="es">Proyectos</span><span lang="en">Projects</span></a></li>
                 <li><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
             </ul>
+
             <!-- El botón muestra el idioma al que se va a cambiar -->
             <button class="lang-toggle" id="lang-toggle" type="button">
                 <span lang="es" title="Switch to English">EN</span>
                 <span lang="en" title="Cambiar a español">ES</span>
             </button>
+
+            <!-- Botón ☰: solo se ve en pantallas pequeñas -->
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                    aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+            </button>
         </nav>
     </header>
 
-    <main id="top" class="container">
-        <section id="about" class="section about">
-            <div class="avatar" aria-hidden="true">RC</div>
-            <div class="about__text">
+    <main id="top">
+        <!-- ===== Portada ===== -->
+        <section class="hero">
+            <div class="container hero__inner">
+                <div class="avatar" aria-hidden="true">RC</div>
+                <div class="hero__text">
+                    <h1>Ricardo Cárdenas</h1>
+                    <p class="hero__subtitle">
+                        <span lang="es">Estudiante de Matemáticas · Pontificia Universidad Javeriana</span>
+                        <span lang="en">Mathematics student · Pontificia Universidad Javeriana</span>
+                    </p>
+                    <p class="hero__tags">
+                        <span lang="es">Matemática pura · Ciencia de datos · Inteligencia artificial</span>
+                        <span lang="en">Pure mathematics · Data science · Artificial intelligence</span>
+                    </p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="https://github.com/ricardodcv" target="_blank" rel="noopener">GitHub</a>
+                        <a class="btn btn--outline" href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- ===== Sobre mí ===== -->
+            <section id="about" class="section">
                 <h2><span lang="es">Sobre mí</span><span lang="en">About Me</span></h2>
 
-                <div lang="es">
+                <div class="prose" lang="es">
                     <p>
                         Me llamo Ricardo David Cárdenas Vázquez. Soy un joven venezolano-colombiano que vive en
                         Bogotá D.C. desde 2017. Actualmente estudio Matemáticas en la Pontificia Universidad Javeriana,
@@ -62,7 +94,7 @@
                     </p>
                 </div>
 
-                <div lang="en">
+                <div class="prose" lang="en">
                     <p>
                         My name is Ricardo David Cárdenas Vázquez. I am Venezuelan-Colombian and have lived in
                         Bogotá D.C. since 2017. I am currently studying Mathematics at Pontificia Universidad Javeriana,
@@ -82,33 +114,75 @@
                         mathematical tools I have developed over these years.
                     </p>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section id="interests" class="section">
-            <h2><span lang="es">Áreas de interés</span><span lang="en">Fields of Interest</span></h2>
-            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
-        </section>
+            <!-- ===== Intereses ===== -->
+            <section id="interests" class="section">
+                <h2><span lang="es">Áreas de interés</span><span lang="en">Fields of Interest</span></h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3><span lang="es">Matemática pura</span><span lang="en">Pure Mathematics</span></h3>
+                        <p><span lang="es">Descripción próximamente.</span><span lang="en">Description coming soon.</span></p>
+                    </article>
+                    <article class="card">
+                        <h3><span lang="es">Ciencia de datos</span><span lang="en">Data Science</span></h3>
+                        <p><span lang="es">Descripción próximamente.</span><span lang="en">Description coming soon.</span></p>
+                    </article>
+                    <article class="card">
+                        <h3><span lang="es">Inteligencia artificial</span><span lang="en">Artificial Intelligence</span></h3>
+                        <p><span lang="es">Descripción próximamente.</span><span lang="en">Description coming soon.</span></p>
+                    </article>
+                </div>
+            </section>
 
-        <section id="research" class="section">
-            <h2><span lang="es">Investigación</span><span lang="en">Research</span></h2>
-            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
-        </section>
+            <!-- ===== Investigación ===== -->
+            <section id="research" class="section">
+                <h2><span lang="es">Investigación</span><span lang="en">Research</span></h2>
+                <div class="card-grid">
+                    <article class="card card--placeholder">
+                        <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+                    </article>
+                </div>
+            </section>
 
-        <section id="courses" class="section">
-            <h2><span lang="es">Cursos</span><span lang="en">Courses</span></h2>
-            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
-        </section>
+            <!-- ===== Cursos ===== -->
+            <section id="courses" class="section">
+                <h2><span lang="es">Cursos</span><span lang="en">Courses</span></h2>
+                <div class="card-grid">
+                    <article class="card card--placeholder">
+                        <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+                    </article>
+                </div>
+            </section>
 
-        <section id="projects" class="section">
-            <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
-            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
-        </section>
+            <!-- ===== Proyectos ===== -->
+            <section id="projects" class="section">
+                <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3><span lang="es">Página web personal</span><span lang="en">Personal Website</span></h3>
+                        <p>
+                            <span lang="es">Esta página: sitio estático bilingüe, publicado con GitHub Pages.</span>
+                            <span lang="en">This website: a bilingual static site published with GitHub Pages.</span>
+                        </p>
+                        <ul class="card__tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <a class="card__link" href="https://github.com/ricardodcv/ricardodcv.github.io" target="_blank" rel="noopener">
+                            <span lang="es">Ver código →</span><span lang="en">View code →</span>
+                        </a>
+                    </article>
+                </div>
+            </section>
 
-        <section id="contact" class="section">
-            <h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
-        </section>
+            <!-- ===== Contacto ===== -->
+            <section id="contact" class="section">
+                <h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+                <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
