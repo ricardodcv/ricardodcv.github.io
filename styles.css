@@ -1,94 +1,210 @@
-/* Reset default styles */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #21092c;
-    padding: 10px;
-}
-nav ul {
-    list-style-type: none;
-    display: flex;
-    gap: 8px;
+/* =========================================================
+   1. Variables: paleta, fuentes y medidas
+   Cambiando estos valores se cambia el estilo de toda la página.
+   ========================================================= */
+:root {
+    --color-bg: #fafaf7;          /* fondo crema */
+    --color-surface: #ffffff;     /* tarjetas */
+    --color-text: #1f2937;        /* texto principal */
+    --color-muted: #6b7280;       /* texto secundario */
+    --color-primary: #1e3a5f;     /* azul marino */
+    --color-primary-light: #2c5282;
+    --color-border: #e5e7eb;
+
+    --font-heading: 'Source Serif 4', Georgia, serif;
+    --font-body: 'Inter', Arial, sans-serif;
+
+    --max-width: 960px;
+    --space: 1rem;
+    --radius: 6px;
 }
 
-nav li {
+/* =========================================================
+   2. Reset
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
     margin: 0;
     padding: 0;
 }
 
-nav a {
-    color: #f8f8f8;
-    text-decoration: none;
-    padding: 5px;
+/* =========================================================
+   3. Idioma: mostrar solo los elementos del idioma activo
+   ========================================================= */
+html[lang="es"] [lang="en"],
+html[lang="en"] [lang="es"] {
+    display: none;
 }
 
-nav a:hover {
-    background-color: #0c22e9;
-}
-body, h1, p {
-    margin: 0;
-    padding: 0;
+/* =========================================================
+   4. Base
+   ========================================================= */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* para que la cabecera fija no tape los títulos */
 }
 
-/* Set default font and color */
 body {
-    font-family: Arial, sans-serif;
-    color: #333;
-    background-color: #aad2ff;
-    width: 100%;
-    
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
-/* Add styles for headings */
-h1 {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    margin-left: 15px;
-    margin-top: 10px;
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    line-height: 1.25;
 }
 
-/* Add styles for paragraphs */
+h2 {
+    font-size: 1.75rem;
+    margin-bottom: calc(var(--space) * 1.25);
+}
+
 p {
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    margin-top: 10px;
-    margin-left: 15px;
+    margin-bottom: var(--space);
 }
 
-/* Add styles for links */
 a {
-    color: #007bff;
+    color: var(--color-primary-light);
     text-decoration: none;
 }
 
 a:hover {
     text-decoration: underline;
 }
-#About_me {
+
+/* =========================================================
+   5. Layout
+   ========================================================= */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 calc(var(--space) * 1.5);
+}
+
+.section {
+    padding: calc(var(--space) * 3) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+/* =========================================================
+   6. Componentes
+   ========================================================= */
+
+/* --- Cabecera y navegación --- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-primary);
+}
+
+.nav {
     display: flex;
-    justify-content: space-evenly;
-    margin: 15px;
-    
+    align-items: center;
+    gap: calc(var(--space) * 1.5);
+    min-height: 64px;
 }
 
-#About_me img {
-    width: 350px;
-    height: 350px;
-    border-radius: 60%;
-    margin-right: 10px;
+.nav__brand {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-right: auto; /* empuja los enlaces a la derecha */
 }
 
-#About_me p {
-    width: 90%;
-    margin: 10px;
+.nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space) * 1.25);
+    list-style: none;
+}
+
+.nav__links a,
+.nav__brand {
+    text-decoration: none;
+}
+
+.nav__links a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.nav__links a:hover {
+    color: #ffffff;
+}
+
+/* --- Botón de idioma --- */
+.lang-toggle {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+}
+
+.lang-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --- Avatar con iniciales (en lugar de foto, por ahora) --- */
+.avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+/* --- Pie de página --- */
+.site-footer {
+    padding: calc(var(--space) * 2) 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* =========================================================
+   7. Secciones
+   ========================================================= */
+.about {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--space) * 2.5);
+}
+
+.about__text p {
     text-align: justify;
-    background-color: #f2f2f2;
-    padding: 10px;
-    border-radius: 5px;
-    
 }
-
-

@@ -4,76 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ricardo Cárdenas</title>
-    <link rel="stylesheet" href="styles.css"> 
-    
+
+    <!-- Fuentes: Source Serif 4 (títulos) e Inter (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Se carga en el <head> para elegir el idioma antes de mostrar la página (evita un "parpadeo") -->
+    <script src="script.js"></script>
 </head>
-<body> 
-    <header>
-        <nav>
-            <h1 style="color: white;">Ricardo Cárdenas</h1>
-            <ul>
-                <li><a href="#About_me">About Me</a></li>
-                <li><a href="#Courses">Courses</a></li>
-                <li><a href="#Fields_of_Interest">Fields of Interest</a></li>
-                <li><a href="#Investigation">Investigation</a></li>
-                <li><a href="#Projects">Projects</a></li>
-                <li><a href="#Contact">Contact</a></li>
+<body>
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="nav__brand" href="#top">Ricardo Cárdenas</a>
+            <ul class="nav__links">
+                <li><a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a></li>
+                <li><a href="#interests"><span lang="es">Intereses</span><span lang="en">Interests</span></a></li>
+                <li><a href="#research"><span lang="es">Investigación</span><span lang="en">Research</span></a></li>
+                <li><a href="#courses"><span lang="es">Cursos</span><span lang="en">Courses</span></a></li>
+                <li><a href="#projects"><span lang="es">Proyectos</span><span lang="en">Projects</span></a></li>
+                <li><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
             </ul>
+            <!-- El botón muestra el idioma al que se va a cambiar -->
+            <button class="lang-toggle" id="lang-toggle" type="button">
+                <span lang="es" title="Switch to English">EN</span>
+                <span lang="en" title="Cambiar a español">ES</span>
+            </button>
         </nav>
     </header>
-    <p>Si alguno de ustedes esta viendo esto, les pido paciencia. No tengo nada de experiencia en frontend
-        asi que esto es lo poco que puedo ofrecer. Algun dia estara mas completa. Gracias
-    </p>
 
-    <p>
-        Aprendí como hacer que se vea más decente con los selectors. Esperemos que aprenda más proximamente.
-        Me pregunto que más voy a añadir. Me está gustando esto de estudiar frontend.
-    </p>
-    <section id="About_me">
-        <div class="column">
-            <img src="images/Gatito.jpeg" alt="Mi foto">
-        </div>
-        <div class="column">
-            <p>
-            Me llamo Ricardo David Cárdenas Vázquez. Soy un joven venezolano-colombiano que lleva desde 2017
-            viviendo en Bogotá D.C. Actualmente estoy estudiando Matemáticas en la Pontificia Universidad Javeriana,
-            donde he destacado por mi desempeño académico, mi participación como monitor académico en tutorías de la
-            universidad, y en la coordinación del grupo estudiantil Mathians. Además, tengo interés en la programación,
-            donde tengo interés en la ciencia de datos, inteligencia artificial, y en este momento desarrollo web,
-            para el desarrollo de esta página web.
-            
-            </p>
-            <p>
-                Dentro de mis hobbies está jugar videojuegos, el ajedrez, el fútbol, la música o simplemente leer sobre cualquier
-                tema en internet. En particular leo sobre ciencia, historia, filosofía, y aunque soy un principiante
-                en todos esos temas, me gusta aprender sobre ellos.
-            </p>
-            <p>
-                Mi sueño es ser matemático puro, desarrollando avances diversas áreas de la matemática, y también dedicarme
-                a resolver problemas de forma aplicada en áreas como tecnología, con el uso de las herramientas matemáticas que
-                he desarrollado durante estos años. Sin más que añadir, espero que disfruten de mi página web.
-            </p>
-        </div>
-    </section>
-    <section id="Courses">
-        <h2>Courses</h2>
-        <p>Próximamente.</p>
-    </section>
-    <section id="Fields_of_Interest">
-        <h2>Fields of Interest</h2>
-        <p>Próximamente.</p>
-    </section>
-    <section id="Investigation">
-        <h2>Investigation</h2>
-        <p>Próximamente.</p>
-    </section>
-    <section id="Projects">
-        <h2>Projects</h2>
-        <p>Próximamente.</p>
-    </section>
-    <section id="Contact">
-        <h2>Contact</h2>
-        <p>Próximamente.</p>
-    </section>
+    <main id="top" class="container">
+        <section id="about" class="section about">
+            <div class="avatar" aria-hidden="true">RC</div>
+            <div class="about__text">
+                <h2><span lang="es">Sobre mí</span><span lang="en">About Me</span></h2>
+
+                <div lang="es">
+                    <p>
+                        Me llamo Ricardo David Cárdenas Vázquez. Soy un joven venezolano-colombiano que vive en
+                        Bogotá D.C. desde 2017. Actualmente estudio Matemáticas en la Pontificia Universidad Javeriana,
+                        donde me he destacado por mi desempeño académico, mi participación como monitor académico en
+                        las tutorías de la universidad y la coordinación del grupo estudiantil Mathians. Además, me
+                        interesa la programación, en especial la ciencia de datos, la inteligencia artificial y, en
+                        este momento, el desarrollo web, con el que construí esta página.
+                    </p>
+                    <p>
+                        Entre mis hobbies están los videojuegos, el ajedrez, el fútbol, la música o simplemente leer
+                        sobre cualquier tema en internet. En particular leo sobre ciencia, historia y filosofía y,
+                        aunque soy principiante en todos esos temas, me gusta aprender sobre ellos.
+                    </p>
+                    <p>
+                        Mi sueño es ser matemático puro y contribuir a avances en diversas áreas de la matemática, y
+                        también dedicarme a resolver problemas aplicados en áreas como la tecnología, con las
+                        herramientas matemáticas que he desarrollado durante estos años.
+                    </p>
+                </div>
+
+                <div lang="en">
+                    <p>
+                        My name is Ricardo David Cárdenas Vázquez. I am Venezuelan-Colombian and have lived in
+                        Bogotá D.C. since 2017. I am currently studying Mathematics at Pontificia Universidad Javeriana,
+                        where I have stood out for my academic performance, my work as an academic tutor in the
+                        university's tutoring program, and as coordinator of the student group Mathians. I am also
+                        interested in programming, especially data science, artificial intelligence and, at the
+                        moment, web development, which I used to build this website.
+                    </p>
+                    <p>
+                        My hobbies include video games, chess, football, music, or simply reading about anything on
+                        the internet. In particular, I read about science, history and philosophy and, although I am
+                        a beginner in all of them, I enjoy learning about them.
+                    </p>
+                    <p>
+                        My dream is to become a pure mathematician and contribute to advances in different areas of
+                        mathematics, while also solving applied problems in fields such as technology, using the
+                        mathematical tools I have developed over these years.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests" class="section">
+            <h2><span lang="es">Áreas de interés</span><span lang="en">Fields of Interest</span></h2>
+            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+        </section>
+
+        <section id="research" class="section">
+            <h2><span lang="es">Investigación</span><span lang="en">Research</span></h2>
+            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+        </section>
+
+        <section id="courses" class="section">
+            <h2><span lang="es">Cursos</span><span lang="en">Courses</span></h2>
+            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+        </section>
+
+        <section id="projects" class="section">
+            <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+        </section>
+
+        <section id="contact" class="section">
+            <h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+            <p><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="container">© 2026 Ricardo Cárdenas</p>
+    </footer>
 </body>
 </html>
