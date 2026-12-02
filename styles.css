@@ -1,94 +1,616 @@
-/* Reset default styles */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #21092c;
-    padding: 10px;
-}
-nav ul {
-    list-style-type: none;
-    display: flex;
-    gap: 8px;
+/* =========================================================
+   1. Variables: paleta, fuentes y medidas
+   Paleta basada en "Citrus Grid" (webgradients.com), con menos saturación
+   para un aspecto más sobrio y académico.
+   Cambiando estos valores se cambia el estilo de toda la página.
+   ========================================================= */
+:root {
+    /* Paleta (versión desaturada de Citrus Grid) */
+    --color-primary: #a8558f;     /* ciruela: detalles y bordes   (original #e925c5) */
+    --color-dark: #241a21;        /* morado muy oscuro: texto y navegación (original #21121c) */
+    --color-surface: #f8f6f7;     /* casi blanco: fondo            (original #faf4f8) */
+    --color-accent: #b5545f;      /* rosa ladrillo: detalles       (original #e73c50) */
+    --color-highlight: #d9d0e0;   /* lavanda grisácea: bordes y fondos suaves (original #d2c0e8) */
+
+    /* Derivados (para que el texto se lea bien: contraste AA) */
+    --color-primary-strong: #864074; /* ciruela oscuro para enlaces y botones con texto */
+    --color-text: var(--color-dark);
+    --color-muted: #5c5259;
+    --color-card: #ffffff;
+
+    /* Colores por función: son los que cambian en el modo oscuro */
+    --color-heading: var(--color-dark);
+    --color-header-bg: var(--color-dark);
+    --color-border: var(--color-highlight);
+    --color-soft: var(--color-highlight);      /* etiquetas y fondos al pasar el ratón */
+    --color-on-primary: #ffffff;               /* texto sobre botones y avatar */
+    --color-btn-hover: var(--color-dark);
+    --color-hero-bg: #f1ecef;                  /* tono apenas más oscuro que el fondo */
+
+    --font-heading: 'EB Garamond', Garamond, Georgia, serif;
+    --font-body: 'Inter', Arial, sans-serif;
+
+    --max-width: 960px;
+    --space: 1rem;
+    --radius: 8px;
+    --header-height: 64px;
+
+    color-scheme: light; /* barras de desplazamiento y formularios en claro */
 }
 
-nav li {
+/* Modo oscuro: solo se redefinen los colores; el resto del CSS no cambia */
+html[data-theme="dark"] {
+    --color-primary: #c47aad;
+    --color-primary-strong: #d58cc0;  /* enlaces más claros para leerse sobre fondo oscuro */
+    --color-surface: #1a1418;
+    --color-card: #231b21;
+    --color-text: #ece6ea;
+    --color-muted: #b3a7b0;
+
+    --color-heading: #f5eff3;
+    --color-header-bg: #120d10;
+    --color-border: #3a2f37;
+    --color-soft: #3a2f37;
+    --color-on-primary: #1a1418;
+    --color-btn-hover: #f5eff3;
+    --color-hero-bg: #211a1f;
+
+    color-scheme: dark;
+}
+
+/* =========================================================
+   2. Reset
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
     margin: 0;
     padding: 0;
 }
 
-nav a {
-    color: #f8f8f8;
-    text-decoration: none;
-    padding: 5px;
+/* =========================================================
+   3. Idioma: mostrar solo los elementos del idioma activo
+   ========================================================= */
+html[lang="es"] [lang="en"],
+html[lang="en"] [lang="es"] {
+    display: none;
 }
 
-nav a:hover {
-    background-color: #0c22e9;
-}
-body, h1, p {
-    margin: 0;
-    padding: 0;
+/* =========================================================
+   4. Base
+   ========================================================= */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 16px); /* que la cabecera fija no tape los títulos */
 }
 
-/* Set default font and color */
 body {
-    font-family: Arial, sans-serif;
-    color: #333;
-    background-color: #aad2ff;
-    width: 100%;
-    
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    transition: background-color 0.2s, color 0.2s;
 }
 
-/* Add styles for headings */
-h1 {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    margin-left: 15px;
-    margin-top: 10px;
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-heading);
+    line-height: 1.2;
 }
 
-/* Add styles for paragraphs */
+h2 {
+    font-size: 2rem;
+    margin-bottom: calc(var(--space) * 1.5);
+}
+
+/* Línea debajo de cada título de sección */
+h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin-top: 0.4rem;
+    background-color: var(--color-primary);
+}
+
+h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+}
+
 p {
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    margin-top: 10px;
-    margin-left: 15px;
+    margin-bottom: var(--space);
 }
 
-/* Add styles for links */
 a {
-    color: #007bff;
+    color: var(--color-primary-strong);
     text-decoration: none;
 }
 
 a:hover {
     text-decoration: underline;
 }
-#About_me {
-    display: flex;
-    justify-content: space-evenly;
-    margin: 15px;
-    
+
+/* Contorno visible al navegar con el teclado */
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
-#About_me img {
-    width: 350px;
-    height: 350px;
-    border-radius: 60%;
-    margin-right: 10px;
+/* =========================================================
+   5. Layout
+   ========================================================= */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 calc(var(--space) * 1.5);
 }
 
-#About_me p {
-    width: 90%;
-    margin: 10px;
+.section {
+    padding: calc(var(--space) * 3.5) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.prose p {
     text-align: justify;
-    background-color: #f2f2f2;
-    padding: 10px;
-    border-radius: 5px;
-    
 }
 
+/* =========================================================
+   6. Componentes
+   ========================================================= */
 
+/* --- Cabecera y navegación --- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-header-bg);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space) * 1.5);
+    min-height: var(--header-height);
+}
+
+.nav__brand {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-right: auto; /* empuja todo lo demás a la derecha */
+}
+
+.nav__brand:hover {
+    text-decoration: none;
+    color: var(--color-highlight);
+}
+
+.nav__links {
+    display: flex;
+    gap: calc(var(--space) * 1.25);
+    list-style: none;
+}
+
+.nav__links a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.nav__links a:hover {
+    color: var(--color-highlight);
+    text-decoration: none;
+}
+
+/* --- Botones de idioma y de tema --- */
+.lang-toggle,
+.theme-toggle {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid var(--color-highlight);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+}
+
+.lang-toggle:hover,
+.theme-toggle:hover {
+    background-color: var(--color-highlight);
+    color: var(--color-dark);
+}
+
+.theme-toggle {
+    min-width: 2.1rem;
+    line-height: 1.4;
+}
+
+/* El ícono cambia según el tema: luna en claro, sol en oscuro
+   (\FE0E pide la versión de texto, no el emoji de colores) */
+.theme-toggle__icon::before {
+    content: "\263E\FE0E";
+}
+
+html[data-theme="dark"] .theme-toggle__icon::before {
+    content: "\2600\FE0E";
+}
+
+/* --- Botón ☰ (oculto en pantallas grandes) --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle__bar {
+    display: block;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 1px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Al abrir, las tres barras se convierten en una ✕ */
+.nav--open .menu-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav--open .menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav--open .menu-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn--primary {
+    background-color: var(--color-primary-strong);
+    color: var(--color-on-primary);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-btn-hover);
+}
+
+.btn--outline {
+    border: 2px solid var(--color-text);
+    color: var(--color-text);
+}
+
+.btn--outline:hover {
+    background-color: var(--color-soft);
+}
+
+/* --- Avatar con iniciales (en lugar de foto, por ahora) --- */
+.avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: var(--color-primary-strong);
+    box-shadow: 0 0 0 6px var(--color-soft);
+    color: var(--color-on-primary);
+    font-family: var(--font-heading);
+    font-size: 3.75rem;
+    font-weight: 500;
+}
+
+/* --- Tarjetas --- */
+.card-grid {
+    display: grid;
+    /* tantas columnas como quepan, cada una de al menos 250px */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: calc(var(--space) * 1.25);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--space) * 1.25);
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(33, 18, 28, 0.08);
+}
+
+.card p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+.card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: var(--space);
+    list-style: none;
+}
+
+.card__tags li {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--color-soft);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.card__link {
+    margin-top: auto; /* deja el enlace abajo de la tarjeta */
+    font-weight: 600;
+}
+
+/* Lugar y fecha (investigación, charlas) */
+.card .card__meta {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+/* En las tarjetas de investigación, la etiqueta va arriba del título */
+.card__tags:first-child {
+    margin-bottom: 0.75rem;
+}
+
+/* Tarjeta pequeña, solo con título (cursos) */
+.card--compact {
+    justify-content: center;
+}
+
+.card--compact h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Tarjeta vacía para secciones sin contenido todavía */
+.card--placeholder {
+    border-style: dashed;
+    border-top-width: 1px;
+    background-color: transparent;
+}
+
+.card--placeholder:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Lista de contacto --- */
+.contact-list {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.contact-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+.contact-list__label {
+    min-width: 80px;
+    font-weight: 600;
+}
+
+/* --- Botón "volver arriba" --- */
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary-strong);
+    color: var(--color-on-primary);
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* Oculto hasta que se baja por la página (script.js añade .is-visible) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    text-decoration: none;
+    background-color: var(--color-btn-hover);
+}
+
+/* Texto solo para lectores de pantalla (invisible en la página) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- Fórmulas (KaTeX) --- */
+.katex {
+    font-size: 1.05em;
+}
+
+/* --- Pie de página --- */
+.site-footer {
+    padding: calc(var(--space) * 2) 0;
+    background-color: var(--color-header-bg);
+    color: var(--color-highlight);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* =========================================================
+   7. Secciones
+   ========================================================= */
+
+/* --- Portada --- */
+.hero {
+    padding: calc(var(--space) * 4) 0;
+    background-color: var(--color-hero-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero__inner {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space) * 3);
+}
+
+.hero h1 {
+    font-size: 3.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero__subtitle {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.hero__tags {
+    color: var(--color-muted);
+    margin-bottom: calc(var(--space) * 1.5);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* =========================================================
+   8. Pantallas pequeñas (tablet y móvil)
+   ========================================================= */
+@media (max-width: 760px) {
+    .nav {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* El menú se oculta y aparece debajo al pulsar ☰ */
+    .nav__links {
+        display: none;
+        order: 1; /* pasa a la última fila, debajo de la marca y los botones */
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 0.75rem;
+    }
+
+    .nav--open .nav__links {
+        display: flex;
+    }
+
+    .nav__links a {
+        display: block;
+        padding: 0.6rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero {
+        padding: calc(var(--space) * 2.5) 0;
+    }
+
+    .hero__inner {
+        flex-direction: column;
+        text-align: center;
+        gap: calc(var(--space) * 1.5);
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero__actions {
+        justify-content: center;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 2.6rem;
+    }
+
+    .section {
+        padding: calc(var(--space) * 2.5) 0;
+    }
+
+    .prose p {
+        text-align: left; /* el justificado deja huecos feos en pantallas angostas */
+    }
+}
