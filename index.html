@@ -5,6 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ricardo Cárdenas</title>
 
+    <!-- SEO: descripción para buscadores -->
+    <meta name="description" content="Ricardo Cárdenas: matemático, magíster en Matemáticas y profesor universitario. Álgebra conmutativa, geometría algebraica y teoría de categorías. Mathematician, M.Sc. in Mathematics and university lecturer.">
+    <link rel="canonical" href="https://ricardodcv.github.io/">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, X...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ricardodcv.github.io/">
+    <meta property="og:title" content="Ricardo Cárdenas">
+    <meta property="og:description" content="Matemático · Magíster en Matemáticas · Profesor universitario. Mathematician · M.Sc. in Mathematics · University Lecturer.">
+    <meta property="og:image" content="https://ricardodcv.github.io/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ricardo Cárdenas: matemático y magíster en Matemáticas">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Ícono de la pestaña -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="theme-color" content="#241a21">
+
     <!-- Fuentes: EB Garamond (títulos) e Inter (texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +34,12 @@
 
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Se carga en el <head> para elegir el idioma antes de mostrar la página (evita un "parpadeo") -->
+    <!-- KaTeX: fórmulas matemáticas escritas con LaTeX ($...$, \(...\), $$...$$) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Se carga en el <head> para elegir idioma y tema antes de mostrar la página (evita un "parpadeo") -->
     <script src="script.js"></script>
 </head>
 <body>
@@ -28,6 +55,13 @@
                 <li><a href="#projects"><span lang="es">Proyectos</span><span lang="en">Projects</span></a></li>
                 <li><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
             </ul>
+
+            <!-- Botón de tema claro/oscuro: el ícono (☾ o ☀) lo pone el CSS -->
+            <button class="theme-toggle" id="theme-toggle" type="button">
+                <span class="theme-toggle__icon" aria-hidden="true"></span>
+                <span class="sr-only" lang="es">Cambiar entre modo claro y oscuro</span>
+                <span class="sr-only" lang="en">Toggle light and dark mode</span>
+            </button>
 
             <!-- El botón muestra el idioma al que se va a cambiar -->
             <button class="lang-toggle" id="lang-toggle" type="button">
@@ -206,6 +240,13 @@
             </section>
         </div>
     </main>
+
+    <!-- Botón "volver arriba": aparece al bajar por la página -->
+    <a class="back-to-top" id="back-to-top" href="#top">
+        <span aria-hidden="true">↑</span>
+        <span class="sr-only" lang="es">Volver arriba</span>
+        <span class="sr-only" lang="en">Back to top</span>
+    </a>
 
     <footer class="site-footer">
         <p class="container">© 2026 Ricardo Cárdenas</p>

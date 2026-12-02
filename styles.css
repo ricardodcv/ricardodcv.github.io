@@ -18,6 +18,15 @@
     --color-muted: #5c5259;
     --color-card: #ffffff;
 
+    /* Colores por función: son los que cambian en el modo oscuro */
+    --color-heading: var(--color-dark);
+    --color-header-bg: var(--color-dark);
+    --color-border: var(--color-highlight);
+    --color-soft: var(--color-highlight);      /* etiquetas y fondos al pasar el ratón */
+    --color-on-primary: #ffffff;               /* texto sobre botones y avatar */
+    --color-btn-hover: var(--color-dark);
+    --color-hero-bg: #f1ecef;                  /* tono apenas más oscuro que el fondo */
+
     --font-heading: 'EB Garamond', Garamond, Georgia, serif;
     --font-body: 'Inter', Arial, sans-serif;
 
@@ -25,6 +34,28 @@
     --space: 1rem;
     --radius: 8px;
     --header-height: 64px;
+
+    color-scheme: light; /* barras de desplazamiento y formularios en claro */
+}
+
+/* Modo oscuro: solo se redefinen los colores; el resto del CSS no cambia */
+html[data-theme="dark"] {
+    --color-primary: #c47aad;
+    --color-primary-strong: #d58cc0;  /* enlaces más claros para leerse sobre fondo oscuro */
+    --color-surface: #1a1418;
+    --color-card: #231b21;
+    --color-text: #ece6ea;
+    --color-muted: #b3a7b0;
+
+    --color-heading: #f5eff3;
+    --color-header-bg: #120d10;
+    --color-border: #3a2f37;
+    --color-soft: #3a2f37;
+    --color-on-primary: #1a1418;
+    --color-btn-hover: #f5eff3;
+    --color-hero-bg: #211a1f;
+
+    color-scheme: dark;
 }
 
 /* =========================================================
@@ -68,6 +99,7 @@ body {
     line-height: 1.7;
     color: var(--color-text);
     background-color: var(--color-surface);
+    transition: background-color 0.2s, color 0.2s;
 }
 
 h1,
@@ -75,7 +107,7 @@ h2,
 h3 {
     font-family: var(--font-heading);
     font-weight: 600;
-    color: var(--color-dark);
+    color: var(--color-heading);
     line-height: 1.2;
 }
 
@@ -129,7 +161,7 @@ a:hover {
 
 .section {
     padding: calc(var(--space) * 3.5) 0;
-    border-bottom: 1px solid var(--color-highlight);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .section:last-child {
@@ -149,7 +181,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: var(--color-dark);
+    background-color: var(--color-header-bg);
     border-bottom: 2px solid var(--color-primary);
 }
 
@@ -190,8 +222,9 @@ a:hover {
     text-decoration: none;
 }
 
-/* --- Botón de idioma --- */
-.lang-toggle {
+/* --- Botones de idioma y de tema --- */
+.lang-toggle,
+.theme-toggle {
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
@@ -203,9 +236,25 @@ a:hover {
     cursor: pointer;
 }
 
-.lang-toggle:hover {
+.lang-toggle:hover,
+.theme-toggle:hover {
     background-color: var(--color-highlight);
     color: var(--color-dark);
+}
+
+.theme-toggle {
+    min-width: 2.1rem;
+    line-height: 1.4;
+}
+
+/* El ícono cambia según el tema: luna en claro, sol en oscuro
+   (\FE0E pide la versión de texto, no el emoji de colores) */
+.theme-toggle__icon::before {
+    content: "\263E\FE0E";
+}
+
+html[data-theme="dark"] .theme-toggle__icon::before {
+    content: "\2600\FE0E";
 }
 
 /* --- Botón ☰ (oculto en pantallas grandes) --- */
@@ -260,20 +309,20 @@ a:hover {
 
 .btn--primary {
     background-color: var(--color-primary-strong);
-    color: #ffffff;
+    color: var(--color-on-primary);
 }
 
 .btn--primary:hover {
-    background-color: var(--color-dark);
+    background-color: var(--color-btn-hover);
 }
 
 .btn--outline {
-    border: 2px solid var(--color-dark);
-    color: var(--color-dark);
+    border: 2px solid var(--color-text);
+    color: var(--color-text);
 }
 
 .btn--outline:hover {
-    background-color: var(--color-highlight);
+    background-color: var(--color-soft);
 }
 
 /* --- Avatar con iniciales (en lugar de foto, por ahora) --- */
@@ -286,8 +335,8 @@ a:hover {
     height: 160px;
     border-radius: 50%;
     background-color: var(--color-primary-strong);
-    box-shadow: 0 0 0 6px var(--color-highlight);
-    color: #ffffff;
+    box-shadow: 0 0 0 6px var(--color-soft);
+    color: var(--color-on-primary);
     font-family: var(--font-heading);
     font-size: 3.75rem;
     font-weight: 500;
@@ -306,7 +355,7 @@ a:hover {
     flex-direction: column;
     padding: calc(var(--space) * 1.25);
     background-color: var(--color-card);
-    border: 1px solid var(--color-highlight);
+    border: 1px solid var(--color-border);
     border-top: 3px solid var(--color-primary);
     border-radius: var(--radius);
     transition: transform 0.2s, box-shadow 0.2s;
@@ -337,8 +386,8 @@ a:hover {
 .card__tags li {
     padding: 0.1rem 0.6rem;
     border-radius: 999px;
-    background-color: var(--color-highlight);
-    color: var(--color-dark);
+    background-color: var(--color-soft);
+    color: var(--color-text);
     font-size: 0.8rem;
     font-weight: 500;
 }
@@ -399,10 +448,59 @@ a:hover {
     font-weight: 600;
 }
 
+/* --- Botón "volver arriba" --- */
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary-strong);
+    color: var(--color-on-primary);
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* Oculto hasta que se baja por la página (script.js añade .is-visible) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    text-decoration: none;
+    background-color: var(--color-btn-hover);
+}
+
+/* Texto solo para lectores de pantalla (invisible en la página) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- Fórmulas (KaTeX) --- */
+.katex {
+    font-size: 1.05em;
+}
+
 /* --- Pie de página --- */
 .site-footer {
     padding: calc(var(--space) * 2) 0;
-    background-color: var(--color-dark);
+    background-color: var(--color-header-bg);
     color: var(--color-highlight);
     font-size: 0.9rem;
     text-align: center;
@@ -419,8 +517,8 @@ a:hover {
 /* --- Portada --- */
 .hero {
     padding: calc(var(--space) * 4) 0;
-    background-color: #f1ecef; /* tono apenas más oscuro que el fondo */
-    border-bottom: 1px solid var(--color-highlight);
+    background-color: var(--color-hero-bg);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .hero__inner {
