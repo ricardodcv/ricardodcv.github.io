@@ -2,10 +2,9 @@
 nav {
     display: flex;
     justify-content: space-between;
-    align-items: right;
+    align-items: center;
     background-color: #21092c;
     padding: 10px;
-    top:0;
 }
 nav ul {
     list-style-type: none;
@@ -93,4 +92,3 @@ a:hover {
 }
 
 
-/* Reset default styl{es */
